@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberAware | Cybersecurity Awareness Quiz</title>
+  <meta name="description" content="An interactive Cybersecurity Awareness Quiz - test and improve your knowledge of online safety." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated background layer -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="floating-icon icon-1">🔒</span>
+    <span class="floating-icon icon-2">🛡️</span>
+    <span class="floating-icon icon-3">🔑</span>
+    <span class="floating-icon icon-4">📧</span>
+    <span class="floating-icon icon-5">🌐</span>
+    <span class="floating-icon icon-6">🧑‍💻</span>
+  </div>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <section id="loading-screen" class="screen active">
+    <div class="loader-box">
+      <div class="shield-loader">🛡️</div>
+      <div class="spinner"></div>
+      <p class="loading-text">Securing your quiz experience<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+    </div>
+  </section>
+
+  <!-- ===================== LANDING / HOME SCREEN ===================== -->
+  <section id="home-screen" class="screen">
+    <div class="glass-card home-card">
+      <div class="badge">BCA Cybersecurity Mini Project</div>
+      <div class="logo-circle">🛡️</div>
+      <h1 class="app-title">Cyber<span>Aware</span></h1>
+      <p class="app-subtitle">Cybersecurity Awareness Quiz</p>
+      <p class="app-desc">
+        Test your knowledge of passwords, phishing, malware, safe browsing, and more.
+        Sharpen your digital defense skills with 15 real-world questions, a live timer,
+        instant feedback, and a detailed performance report.
+      </p>
+
+      <div class="home-stats">
+        <div class="stat-chip">
+          <span class="stat-num">15</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num">20s</span>
+          <span class="stat-label">Per Question</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Free &amp; Fun</span>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary" aria-label="Start the quiz">
+        <span>🚀 Start Quiz</span>
+      </button>
+
+      <p class="hint-text">💡 Tip: Use <kbd>1-4</kbd> or <kbd>Arrow Keys</kbd> + <kbd>Enter</kbd> to answer quickly.</p>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ SCREEN ===================== -->
+  <section id="quiz-screen" class="screen">
+    <div class="glass-card quiz-card">
+
+      <!-- Top bar: counter, score, timer -->
+      <div class="quiz-topbar">
+        <div class="pill counter-pill">
+          <span id="question-counter">Question 1 / 15</span>
+        </div>
+        <div class="pill score-pill">
+          <span>⭐ Score: <span id="current-score">0</span></span>
+        </div>
+        <div class="pill timer-pill" id="timer-pill">
+          <span id="timer-display">⏱ 20</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-outer" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-outer">
+        <div class="progress-inner" id="progress-inner"></div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-block">
+        <span class="category-tag" id="question-category">Topic</span>
+        <h2 class="question-text" id="question-text">Question text goes here</h2>
+      </div>
+
+      <!-- Options -->
+      <div class="options-grid" id="options-grid">
+        <!-- Options injected by JS -->
+      </div>
+
+      <!-- Feedback -->
+      <div class="feedback-box" id="feedback-box">
+        <p class="feedback-status" id="feedback-status"></p>
+        <p class="feedback-explanation" id="feedback-explanation"></p>
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="quiz-nav">
+        <button id="prev-btn" class="btn btn-secondary" disabled>⬅ Previous</button>
+        <button id="next-btn" class="btn btn-primary" disabled>Next ➡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULT SCREEN ===================== -->
+  <section id="result-screen" class="screen">
+    <div class="glass-card result-card">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <h2 class="result-title" id="result-title">Quiz Completed!</h2>
+      <p class="result-message" id="result-message">Great effort!</p>
+
+      <div class="result-stats-grid">
+        <div class="result-stat">
+          <span class="result-stat-num" id="stat-total">15</span>
+          <span class="result-stat-label">Total Questions</span>
+        </div>
+        <div class="result-stat correct">
+          <span class="result-stat-num" id="stat-correct">0</span>
+          <span class="result-stat-label">Correct Answers</span>
+        </div>
+        <div class="result-stat wrong">
+          <span class="result-stat-num" id="stat-wrong">0</span>
+          <span class="result-stat-label">Wrong Answers</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-num" id="stat-percentage">0%</span>
+          <span class="result-stat-label">Percentage</span>
+        </div>
+      </div>
+
+      <div class="performance-banner" id="performance-banner">
+        <span id="performance-level">Performance Level</span>
+      </div>
+
+      <div class="result-buttons">
+        <button id="review-btn" class="btn btn-secondary">📋 Review Answers</button>
+        <button id="restart-btn" class="btn btn-primary">🔄 Restart Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEW SCREEN ===================== -->
+  <section id="review-screen" class="screen">
+    <div class="glass-card review-card">
+      <h2 class="review-title">📋 Answer Review</h2>
+      <div class="review-list" id="review-list">
+        <!-- Review items injected by JS -->
+      </div>
+      <button id="back-to-result-btn" class="btn btn-primary">⬅ Back to Result</button>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p>🛡️ CyberAware Quiz &mdash; BCA Cybersecurity Mini Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
